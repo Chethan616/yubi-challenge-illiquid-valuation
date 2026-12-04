@@ -1,0 +1,15 @@
+# AI assistance audit: full log
+
+**Tool:** Claude Code (Anthropic Claude Opus), used for scaffolding, implementation drafts and test drafts.
+Every item below was found during development by tests, by comparison with simulator ground truth, or by review. It was then fixed. The item numbers match `SUBMISSION.md`.
+
+| # | Where | What the AI got wrong | How it was caught | Fix |
+|---|---|---|---|---|
+| 1 | `model/hyperparams.py` | The factor-volatility moment estimator subtracted the **total** residual variance as weekly estimation noise. That variance includes the persistent issuer premium, which cancels in week-over-week differences. All 4 factor volatilities collapsed to the 0.03 floor (truth ≈ 0.10–0.19), so stale bonds stopped repricing with the market. | Fitted values compared against the simulator's ground truth. | Only the non-persistent variance (bond basis + noise) goes into the standard error. Recovered 0.12–0.24. |
+| 2 | `model/conformal.py` | When α_t ≥ 1, ACI returned a threshold of **0** where the proof needs the **empty set**, so a score of exactly 0 counted as covered. Separately, the *nested* (monotone-rearranged) thresholds were fed back into the α_t recursion instead of the raw ones. Both break the Gibbs-Candès bound. | Re-deriving the proof's requirements while writing the adversarial bound test. | Use −∞ for the empty set. `update()` takes the raw thresholds; nesting is applied only to the reported intervals. |
+| 3 | `model/engine.py` `replay_until` | Copied a hand-written whitelist of attributes. A later performance change added a cache (`_z_levels`), the replayed engine raised `AttributeError`, and the whitelist was a latent trap. | `test_no_lookahead_in_state`. | Copy the fitted state wholesale and rebuild only the mutable state. |
+| 4 | `model/systematic.py` | Gave each rating group its own short-end tenor loading *and* its own log-tenor slope. Together these are nearly collinear with the notch intercepts, so PAVA pooled notches A+ to BBB into one flat level. | Inspected the fitted notch curve: 4 identical coefficients. | One shared short-end loading, with group-specific slopes only. |
+| 5 | `data/simulator.py` | Wrote `bonds.isin[j]`. `DataFrame.isin` is a method, not the column, so this raised `TypeError`. The same mistake was later repeated in a smoke-test script. | Runtime error. | Explicit `bonds["isin"].to_numpy()`. |
+| 6 | `bondmath/pricing.py` | The yield solver's lower bracket of −99%·m gave `(0.01)^-n` overflow for long monthly-pay bonds. | Hypothesis property test surfaced `RuntimeWarning: overflow`. | Bracket at −50% (economically meaningless below), with powers kept finite. |
+| 7 | test construction | The first no-look-ahead fitting test rebuilt the G-sec input by sampling *fitted* curves instead of reusing the raw quotes. The refit differed, producing a false failure. | Test failed for the wrong reason; diagnosed by diffing inputs. | Reuse the raw CSVs and corrupt only future prints. |
+| 8 | tooling | A `sed` edit inserted a literal newline into a string literal (`lineterminator="\n"`), causing a `SyntaxError`. | Import failure. | Rewritten via a structured edit. |

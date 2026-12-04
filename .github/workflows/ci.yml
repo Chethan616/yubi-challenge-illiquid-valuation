@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.9"
+      - name: Install hash-locked dependencies
+        run: pip install --require-hashes --no-deps -r requirements.lock
+      - name: Test suite
+        env:
+          PYTHONPATH: src
+        run: python -m pytest
+
+  container:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: make run (build + end-to-end pipeline), must finish within 180 s
+        run: |
+          start=$(date +%s)
+          make run
+          elapsed=$(( $(date +%s) - start ))
+          echo "make run took ${elapsed}s"
+          test "$elapsed" -lt 180
+          test -s reports/metrics.json
+          test -s reports/report.html
+      - name: Tests inside the container
+        run: make test

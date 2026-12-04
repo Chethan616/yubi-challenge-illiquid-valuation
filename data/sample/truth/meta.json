@@ -1,0 +1,11 @@
+{
+  "seed":"7",
+  "start":"2023-01-02",
+  "n_days":"520",
+  "n_issuers":"120",
+  "stress":"True",
+  "stress_at":"0.62",
+  "liquidity_median":"0.03",
+  "error_print_rate":"0.004",
+  "stress_start":"2024-03-27"
+}
