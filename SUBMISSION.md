@@ -1,8 +1,8 @@
 **Submission Header:** Problem 2 – Illiquid Asset Valuation & Uncertainty Calibration
-**Candidate Name:** <FULL NAME>
-**Institution & Roll Identifier:** <COLLEGE NAME> | <ROLL NUMBER>
+**Candidate Name:** Manikonda Chethan Krishna
+**Institution & Roll Identifier:** VIT Vellore | 23BAI0093
 **GitHub Repository Link:** https://github.com/Chethan616/yubi-challenge-illiquid-valuation
-**Target Commit Hash:** <SHA>
+**Target Commit Hash:** `9796ab891a06b26caa4358e41e3b62ce18305321` (code freeze; the next commit only fills in this header)
 
 ## 1. Problem Definition
 Most Indian corporate bonds rarely trade, yet NAVs and desks need a daily price per bond and an honest error bound. The engine must price stale and never-traded bonds, follow unseen market moves, resist manipulative prints, and keep its bounds valid through regime changes.
