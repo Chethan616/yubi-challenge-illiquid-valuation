@@ -48,7 +48,7 @@ for three reasons:
 * issuer and bond OU parameters: same-bond and cross-bond **variograms** plus the residual level variance, fitted by bounded soft-L1 non-linear least squares;
 * factor volatility: weekly differences of the group time effects, net of their estimation error.
 
-An early version used the *total* residual variance in that error term and collapsed every factor volatility to the floor. The persistent issuer premium cancels in weekly differences, so only the non-persistent variance belongs there (see the audit log).
+An early version used the *total* residual variance in that error term and collapsed every factor volatility to the floor. The persistent issuer premium cancels in weekly differences, so only the non-persistent variance belongs there.
 
 Full MLE through the prediction-error decomposition was considered and rejected. It costs about 1 s per likelihood evaluation and is less robust to the fat tails in OTC prints. The moment estimator runs in under 100 ms.
 

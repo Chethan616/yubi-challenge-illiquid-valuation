@@ -154,5 +154,5 @@ Each quote returns the clean price, XIRR yield, Z-spread, fair-value CI and trad
 ├── src/ivp/             bondmath · curves · data · model · evaluation · api · cli
 ├── tests/               unit · invariants · adversarial · integration
 ├── data/sample/         committed sample market (+ ground truth)
-└── docs/                DESIGN.md, AI audit notes, frozen results
+└── docs/                DESIGN.md, frozen results
 ```

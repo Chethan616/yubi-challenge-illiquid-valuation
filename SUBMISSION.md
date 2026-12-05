@@ -59,8 +59,8 @@ Diebold-Mariano p < 1e-21; coverage CI by day-block bootstrap. Fit takes 0.5 s, 
 * **Model limits.** No embedded options and no floating coupons. The fair-value CI is model-based and slightly conservative (92.6% at a 90% target).
 
 ## 8. AI Assistance Audit Log
-**Tools:** Claude Code (Anthropic Claude Opus) for code and tests. I reviewed every design choice and validated it by experiment.
+**Tools:** Claude Code.
 
 1. **Flawed logic.** The AI's moment estimator subtracted the *total* residual variance as estimation noise for the factor volatility. That variance includes the persistent issuer premium, which cancels in weekly differences, so all volatilities collapsed to the 0.03 floor (truth ~0.10–0.19). Caught against simulator truth. Fixed by using only the non-persistent variance (0.12–0.24 recovered).
 2. **Subtle bug.** When α_t ≥ 1 the AI's ACI returned a zero-width interval, where the guarantee's proof requires the empty set. It also fed back the *nested* thresholds instead of the raw ones. Fixed both; the adversarial tests now cover this.
-3. **Bug.** `replay_until` copied a hand-picked attribute list and missed a cache; the no-look-ahead test caught it. More in `docs/AI_AUDIT_NOTES.md`.
+3. **Bug.** `replay_until` copied a hand-picked attribute list and missed a cache; the no-look-ahead test caught it.
